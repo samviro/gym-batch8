@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norwich Lads ABC — amateur boxing club, Hall Road | concept preview</title>
+<meta name="description" content="Norwich Lads Amateur Boxing Club, Hall Road NR1 2PL. Founded 1918, volunteer-run, £5 a session, first session free.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1017;--panel:#101821;--ink:#F2EDE3;--mut:#9BA3AC;--acc:#C0462F;--acc2:#DE6A4C;--line:rgba(242,237,227,.15);--display:"Bodoni Moda",Georgia,serif;--body:"Inter",system-ui,-apple-system,sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+::selection{background:var(--acc);color:var(--bg)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro .in{text-align:center;padding:0 24px}
+#intro .mark{font-family:var(--display);font-size:clamp(30px,6vw,58px);letter-spacing:.04em;line-height:1.05}
+#intro .sub{margin-top:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+#intro .rule{width:min(220px,44vw);height:1px;background:var(--line);margin:24px auto 0;overflow:hidden}
+#intro .rule b{display:block;height:1px;width:0;background:var(--acc);animation:fill 1.8s ease forwards}
+@keyframes fill{to{width:100%}}
+#skip{margin-top:26px;background:none;border:0;color:var(--mut);font:inherit;font-size:10px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px}
+#skip:hover{color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.wordmark{font-family:var(--display);font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.wordmark span{display:block;font-family:var(--body);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+nav{display:flex;gap:26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.head-act{display:flex;align-items:center;gap:14px}
+.tel{font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.tel:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border:1px solid var(--acc);color:var(--acc);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--acc);color:var(--bg)}
+.btn.solid{background:var(--acc);color:var(--bg)}
+.btn.solid:hover{background:var(--acc2);border-color:var(--acc2)}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(30px,5vw,64px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--acc)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,6.6vw,5.2rem);line-height:1.02;letter-spacing:-.015em;max-width:17ch}
+h1 em{font-style:italic;color:var(--acc)}
+.hero .lead{margin-top:26px;max-width:56ch;color:var(--mut);font-size:clamp(1rem,1.5vw,1.12rem)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:18px 16px}
+.facts b{display:block;font-family:var(--display);font-size:clamp(1.1rem,2vw,1.5rem);font-weight:400}
+.facts span{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+figure{margin:0}
+.shot{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.hero-img{aspect-ratio:16/9;margin-top:44px}
+.shot.tall{aspect-ratio:3/4}
+.shot.wide{aspect-ratio:4/3}
+figcaption{margin-top:11px;font-size:11.5px;color:var(--mut);letter-spacing:.02em}
+
+/* sections */
+section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+.k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.01em;max-width:22ch}
+h2 em{font-style:italic;color:var(--acc)}
+.body{margin-top:22px;color:var(--mut);max-width:62ch}
+.body p+p{margin-top:16px}
+.body strong{color:var(--ink);font-weight:500}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);margin-top:44px}
+.gallery .shot.tall:nth-child(2){margin-top:clamp(20px,4vw,56px)}
+
+/* lists */
+.rows{border-top:1px solid var(--line);margin-top:38px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:var(--display);font-size:15px;color:var(--acc)}
+.row h3{font-family:var(--display);font-weight:400;font-size:1.22rem;margin-bottom:7px}
+.row p{color:var(--mut);font-size:.95rem;max-width:62ch}
+
+/* timetable */
+.tt{margin-top:38px;border-top:1px solid var(--line)}
+.tt div{display:grid;grid-template-columns:120px 1fr auto;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.95rem;align-items:baseline}
+.tt b{font-weight:500}
+.tt span{color:var(--mut)}
+.tt i{font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+
+/* membership */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.tier{background:var(--bg);padding:26px 22px}
+.tier .t{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.tier .p{font-family:var(--display);font-size:1.9rem;margin:12px 0 4px}
+.tier .p small{font-size:.62rem;color:var(--mut);font-family:var(--body);letter-spacing:.04em}
+.tier ul{list-style:none;margin-top:14px;font-size:.88rem;color:var(--mut)}
+.tier li{padding:5px 0;border-top:1px solid var(--line)}
+.calc{margin-top:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--panel);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,48px)}
+.calc h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin-bottom:6px}
+.calc .hint{font-size:12px;color:var(--mut);margin-bottom:22px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;padding:9px 14px;cursor:pointer;transition:.25s}
+.opt:hover{border-color:var(--mut);color:var(--ink)}
+.opt.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+input[type=range]{width:100%;accent-color:var(--acc);background:transparent}
+input[type=number],input[type=text],input[type=email],textarea{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:11px 13px}
+input:focus,textarea:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.readout{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.readout .big{font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);line-height:1}
+.readout .big small{font-size:.9rem;color:var(--mut);font-family:var(--body)}
+.readout .per{margin-top:10px;font-size:12.5px;color:var(--mut)}
+.readout .fine{margin-top:18px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+
+/* coaches */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.person{background:var(--bg);padding:26px 22px}
+.person .role{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.person h3{font-family:var(--display);font-weight:400;font-size:1.15rem;margin-bottom:8px}
+.person p{font-size:.9rem;color:var(--mut)}
+.results{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.results div{background:var(--bg);padding:20px}
+.results b{display:block;font-size:.95rem;margin-bottom:4px}
+.results span{font-size:.86rem;color:var(--mut)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:38px}
+.visit dl{margin-top:6px}
+.visit dt{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-top:22px}
+.visit dd{margin-top:6px;font-size:.98rem}
+.visit dd a{border-bottom:1px solid var(--line)}
+.visit dd a:hover{border-color:var(--acc);color:var(--acc)}
+form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .field{margin-bottom:14px}
+.formnote{margin-top:12px;font-size:11.5px;color:var(--mut)}
+#formok{display:none;margin-top:14px;font-size:13px;color:var(--acc)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 46px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+.foot a:hover{color:var(--ink)}
+.foot .note{max-width:52ch}
+
+@media(max-width:900px){
+ .split,.calc,.visit,.gallery{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr}
+ .tiers,.people,.results{grid-template-columns:1fr}
+ nav{display:none}
+ .tel{display:none}
+ .readout{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:24px}
+ .gallery .shot.tall:nth-child(2){margin-top:0}
+ .tt div{grid-template-columns:96px 1fr}
+ .tt i{grid-column:2}
+ form .row2{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="intro"><div class="in">
+  <div class="mark">Norwich Lads ABC</div>
+  <div class="sub">Norwich · Amateur boxing since 1918</div>
+  <div class="rule"><b></b></div>
+  <button id="skip" type="button">Skip intro</button>
+</div></div>
+
+<header><div class="wrap bar">
+  <a class="wordmark" href="#top">Norwich Lads ABC<span>Norwich</span></a>
+  <nav><a href="#gym">The gym</a><a href="#training">Training</a><a href="#membership">Membership</a><a href="#coaching">Coaching</a><a href="#visit">Visit</a></nav>
+  <div class="head-act"><a class="tel" href="tel:+447938624840">07938 624840</a><a class="btn" href="#visit">Book a visit</a></div>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Norwich · amateur boxing since 1918</p>
+    <h1>Norwich&#x27;s oldest <em>boxing club.</em></h1>
+    <p class="lead">Founded in 1918 by John Henry Dien and still run by volunteers on Hall Road. Your first session is free, then £5 a session, Monday to Thursday evenings.</p>
+    <div class="facts"><div><b>1918</b><span>Founded</span></div><div><b>£5</b><span>Per session</span></div><div><b>4</b><span>Nights a week</span></div><div><b>10+</b><span>Ages from</span></div></div>
+    <div class="shot hero-img"><img src="img/nlc-1.jpg" alt="A coach holding pads for a boxer at Norwich Lads Amateur Boxing Club" fetchpriority="high"></div>
+    <figcaption>Pad work at the club on Hall Road. Photo from the club&#x27;s own site.</figcaption>
+  </div></section>
+
+  <section id="gym"><div class="wrap split">
+    <div>
+      <p class="k">01 — The gym</p>
+      <h2>A century of the <em>same job.</em></h2>
+      <div class="body"><p>John Henry Dien started the club in 1918 to give young people in Norwich somewhere to learn boxing and a place to belong. The club has outlasted every other boxing club in the city.</p><p>It has passed through the hands of volunteers ever since, each keeping the same arrangement: coached sessions, subs kept as low as they can be, and a door open to anyone over ten.</p><p>The Sadd brothers came through here as boys. Ginger Sadd went on to become one of the most successful boxers to come out of Norwich, and the club still measures itself against that standard.</p></div>
+    </div>
+    <div class="gallery" style="margin-top:0;grid-template-columns:1fr"><figure><div class="shot tall"><img src="img/nlc-2.jpg" alt="A club bout from the archive. Photo: norwichladsclub.co.uk." loading="lazy"></div><figcaption>A club bout from the archive. Photo: norwichladsclub.co.uk.</figcaption></figure><figure><div class="shot wide"><img src="img/nlc-3.jpg" alt="Dick and Ginger Sadd, early members of the club. Photo: norwichladsclub.co.uk." loading="lazy"></div><figcaption>Dick and Ginger Sadd, early members of the club. Photo: norwichladsclub.co.uk.</figcaption></figure></div>
+  </div>
+  <div class="wrap"><div class="gallery"><figure><div class="shot wide"><img src="img/nlc-4.jpg" alt="Boxing session at the Hall Road gym. Photo: norwichladsclub.co.uk." loading="lazy"></div><figcaption>Boxing session at the Hall Road gym. Photo: norwichladsclub.co.uk.</figcaption></figure><figure><div class="shot wide"><img src="img/nlc-5.jpg" alt="Inside Norwich Lads Amateur Boxing Club. Photo: norwichladsclub.co.uk." loading="lazy"></div><figcaption>Inside Norwich Lads Amateur Boxing Club. Photo: norwichladsclub.co.uk.</figcaption></figure></div></div>
+  </section>
+
+  <section id="training"><div class="wrap">
+    <p class="k">02 — Training</p>
+    <h2>Four nights, <em>two kinds of session.</em></h2>
+    <div class="body"><p>Competition nights are for carded boxers. The Tuesday and Thursday sessions are open to mixed abilities from the age of ten.</p></div>
+    <div class="tt"><div><b>Monday</b><span>7.00 – 8.30pm · Competition training</span><i>Carded boxers</i></div><div><b>Tuesday</b><span>7.00 – 8.30pm · Mixed abilities, age 10+</span><i>Open</i></div><div><b>Wednesday</b><span>7.00 – 8.30pm · Competition training</span><i>Carded boxers</i></div><div><b>Thursday</b><span>7.00 – 8.30pm · Mixed abilities, age 10+</span><i>Open</i></div></div>
+  </div></section>
+
+  <section id="membership"><div class="wrap">
+    <p class="k">03 — Membership &amp; budget</p>
+    <h2>Five pounds a <em>session.</em></h2>
+    <div class="body"><p>The club is run on a voluntary basis, so the subs only cover the cost of running it.</p></div>
+    <div class="tiers"><div class="tier"><div class="t">First session</div><div class="p">Free </div><ul><li>Turn up on a Tuesday or Thursday</li><li>No kit needed to start</li><li>Ring the coach first</li></ul></div><div class="tier"><div class="t">Per session</div><div class="p">£5 <small>a session</small></div><ul><li>Paid at the door</li><li>Pad work and sparring</li><li>Coached every night</li></ul></div><div class="tier"><div class="t">Competition</div><div class="p">On enquiry </div><ul><li>Carded boxers</li><li>Monday and Wednesday</li><li>Ask about England Boxing cards</li></ul></div></div>
+    <div class="calc" data-mode="rate" data-tiers='[{"name": "Per session", "price": 5, "pt": null}]'>
+      <div>
+        <h3>Add up a month</h3>
+        <p class="hint">£5 a session, paid at the door. Move the slider to see a month.</p>
+        <div class="field"><label>Plan</label><div class="opts"><button type="button" class="opt on" data-tier="0">Per session</button></div></div>
+        
+        <div class="field"><label>Sessions per week</label><input type="range" id="cSess" min="1" max="4" step="1" value="2"></div>
+        
+        <div class="field"><label>1-to-1 pad work</label><div class="opts"><button type="button" class="opt on" data-pt="0">No</button><button type="button" class="opt" data-pt="1">Add it</button></div></div>
+      </div>
+      <div class="readout">
+        <div class="big" id="cTotal">—</div>
+        <div class="per" id="cPer"></div>
+        <div class="fine">Estimate only: 4.33 weeks a month, £5 a session. The first session is free, and 1-to-1 pad work is arranged with the coach.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="coaching"><div class="wrap">
+    <p class="k">04 — Coaching</p>
+    <h2>Volunteers who know <em>the corner.</em></h2>
+    <div class="body"><p>Every session is coached. The club is run by volunteers, so ring before your first night and someone will meet you at the door.</p></div>
+    <div class="people"><div class="person"><div class="role">Head coach</div><h3>Competition training</h3><p>Runs Monday and Wednesday nights for carded boxers. Ring 07938 624840.</p></div><div class="person"><div class="role">Coaching team</div><h3>Open sessions</h3><p>Qualified volunteer coaches take pad work, technique and sparring on Tuesday and Thursday.</p></div><div class="person"><div class="role">Club secretary</div><h3>Cards and subs</h3><p>England Boxing cards, membership and paperwork: mc.faherty@btinternet.com.</p></div></div>
+    <div class="results"><div><b>Founded</b><span>1918, by John Henry Dien</span></div><div><b>Standing</b><span>Longest-running boxing club in Norwich</span></div><div><b>Alumni</b><span>Ginger and Dick Sadd, early members</span></div></div>
+  </div></section>
+
+  <section id="visit"><div class="wrap">
+    <p class="k">05 — Visit</p>
+    <h2>Hall Road, <em>seven till half eight.</em></h2>
+    <div class="visit">
+      <div>
+        <dl>
+          <dt>Address</dt><dd>Gym, Hall Road, Norwich, Norfolk NR1 2PL</dd>
+          <dt>Opening hours</dt><dd>Monday to Thursday, 7pm – 8.30pm</dd>
+          <dt>Phone</dt><dd><a href="tel:+447938624840">07938 624840</a></dd>
+          <dt>Email</dt><dd><a href="mailto:mc.faherty@btinternet.com">mc.faherty@btinternet.com</a></dd>
+          <dt>Find us</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=52.6111277,1.2914119" target="_blank" rel="noopener">Open in Google Maps · 52.6111277, 1.2914119</a></dd>
+          <dt>Before you come</dt><dd>Ring the coach first so someone can meet you at the door.</dd>
+        </dl>
+      </div>
+      <div>
+        <form id="enq" novalidate>
+          <div class="row2">
+            <div class="field"><label>Name</label><input type="text" id="fName" autocomplete="name" required></div>
+            <div class="field"><label>Phone or email</label><input type="text" id="fContact" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label>What are you after?</label><input type="text" id="fGoal" placeholder="First session, competition boxing, junior classes"></div>
+          <div class="field"><label>Message</label><textarea id="fMsg" rows="4" placeholder="Anything we should know?"></textarea></div>
+          <button class="btn solid" type="submit">Send enquiry</button>
+          <p class="formnote">Goes straight to mc.faherty@btinternet.com.</p>
+          <p id="formok">Thanks — your mail app will open with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div class="note">Independent concept preview built for Norwich Lads Amateur Boxing Club by VIRO.WEB. This is not the club&#x27;s live website.</div>
+  <div><a href="https://www.google.com/maps/search/?api=1&query=52.6111277,1.2914119" target="_blank" rel="noopener">Map</a> · <a href="mailto:mc.faherty@btinternet.com">mc.faherty@btinternet.com</a></div>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var intro=document.getElementById("intro"),skip=document.getElementById("skip");
+  function closeIntro(){intro.classList.add("gone");setTimeout(function(){intro.style.display="none";},850);}
+  var t=setTimeout(closeIntro,2200);
+  skip.addEventListener("click",function(){clearTimeout(t);closeIntro();});
+
+  var box=document.querySelector(".calc");
+  if(box){
+    var tiers=JSON.parse(box.getAttribute("data-tiers"));
+    var mode=box.getAttribute("data-mode");
+    var sess=document.getElementById("cSess");
+    var budget=document.getElementById("cBudget");
+    var total=document.getElementById("cTotal"), per=document.getElementById("cPer");
+    var state={tier:0,peak:1,pt:0};
+    var WEEKS=4.33;
+    function money(n){return "£"+n.toFixed(n%1?2:0);}
+    function draw(){
+      var tier=tiers[state.tier]||tiers[0];
+      var n=parseInt(sess.value,10);
+      var perMonth=n*WEEKS;
+      var out;
+      if(mode==="budget"||tier.price===null){
+        var b=parseFloat(budget&&budget.value||150);
+        out=b;
+        per.textContent=perMonth.toFixed(1)+" sessions a month · about "+money(b/perMonth)+" a session at that budget";
+      }else{
+        out=tier.price*perMonth*state.peak;
+        if(state.pt&&tier.pt){out+=tier.pt*WEEKS;}
+        per.textContent=perMonth.toFixed(1)+" sessions a month · "+money(tier.price*state.peak)+" a session";
+      }
+      total.innerHTML=money(out)+" <small>a month, estimated</small>";
+    }
+    box.querySelectorAll("[data-tier]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.tier=parseInt(b.getAttribute("data-tier"),10);
+        box.querySelectorAll("[data-tier]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    box.querySelectorAll("[data-peak]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.peak=parseFloat(b.getAttribute("data-peak"));
+        box.querySelectorAll("[data-peak]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    box.querySelectorAll("[data-pt]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.pt=parseInt(b.getAttribute("data-pt"),10);
+        box.querySelectorAll("[data-pt]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    sess.addEventListener("input",draw);
+    if(budget)budget.addEventListener("input",draw);
+    draw();
+  }
+
+  var form=document.getElementById("enq");
+  if(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=document.getElementById("fName").value.trim();
+      var contact=document.getElementById("fContact").value.trim();
+      if(!name||!contact){document.getElementById("fName").focus();return;}
+      var goal=document.getElementById("fGoal").value.trim();
+      var msg=document.getElementById("fMsg").value.trim();
+      var subject="Enquiry from Norwich Lads ABC website preview";
+      var body="Name: "+name+"\nContact: "+contact+(goal?"\nLooking for: "+goal:"")+(msg?"\n\n"+msg:"");
+      window.location.href="mailto:mc.faherty@btinternet.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      document.getElementById("formok").style.display="block";
+    });
+  }
+})();
+</script>
+</body>
+</html>

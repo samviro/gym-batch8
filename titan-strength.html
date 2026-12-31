@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titan Strength — strength gym in Edinburgh | concept preview</title>
+<meta name="description" content="Titan Strength, Newhaven Road Edinburgh: 4,500 sq ft of powerlifting, strongman, weightlifting and bodybuilding kit. Day pass £18.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--panel:#121214;--ink:#EDE8DF;--mut:#9A948A;--acc:#B4552D;--acc2:#D2764A;--line:rgba(237,232,223,.14);--display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+::selection{background:var(--acc);color:var(--bg)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro .in{text-align:center;padding:0 24px}
+#intro .mark{font-family:var(--display);font-size:clamp(30px,6vw,58px);letter-spacing:.04em;line-height:1.05}
+#intro .sub{margin-top:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+#intro .rule{width:min(220px,44vw);height:1px;background:var(--line);margin:24px auto 0;overflow:hidden}
+#intro .rule b{display:block;height:1px;width:0;background:var(--acc);animation:fill 1.8s ease forwards}
+@keyframes fill{to{width:100%}}
+#skip{margin-top:26px;background:none;border:0;color:var(--mut);font:inherit;font-size:10px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px}
+#skip:hover{color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.wordmark{font-family:var(--display);font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.wordmark span{display:block;font-family:var(--body);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+nav{display:flex;gap:26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.head-act{display:flex;align-items:center;gap:14px}
+.tel{font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.tel:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border:1px solid var(--acc);color:var(--acc);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--acc);color:var(--bg)}
+.btn.solid{background:var(--acc);color:var(--bg)}
+.btn.solid:hover{background:var(--acc2);border-color:var(--acc2)}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(30px,5vw,64px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--acc)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,6.6vw,5.2rem);line-height:1.02;letter-spacing:-.015em;max-width:17ch}
+h1 em{font-style:italic;color:var(--acc)}
+.hero .lead{margin-top:26px;max-width:56ch;color:var(--mut);font-size:clamp(1rem,1.5vw,1.12rem)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:18px 16px}
+.facts b{display:block;font-family:var(--display);font-size:clamp(1.1rem,2vw,1.5rem);font-weight:400}
+.facts span{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+figure{margin:0}
+.shot{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.hero-img{aspect-ratio:16/9;margin-top:44px}
+.shot.tall{aspect-ratio:3/4}
+.shot.wide{aspect-ratio:4/3}
+figcaption{margin-top:11px;font-size:11.5px;color:var(--mut);letter-spacing:.02em}
+
+/* sections */
+section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+.k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.01em;max-width:22ch}
+h2 em{font-style:italic;color:var(--acc)}
+.body{margin-top:22px;color:var(--mut);max-width:62ch}
+.body p+p{margin-top:16px}
+.body strong{color:var(--ink);font-weight:500}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);margin-top:44px}
+.gallery .shot.tall:nth-child(2){margin-top:clamp(20px,4vw,56px)}
+
+/* lists */
+.rows{border-top:1px solid var(--line);margin-top:38px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:var(--display);font-size:15px;color:var(--acc)}
+.row h3{font-family:var(--display);font-weight:400;font-size:1.22rem;margin-bottom:7px}
+.row p{color:var(--mut);font-size:.95rem;max-width:62ch}
+
+/* timetable */
+.tt{margin-top:38px;border-top:1px solid var(--line)}
+.tt div{display:grid;grid-template-columns:120px 1fr auto;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.95rem;align-items:baseline}
+.tt b{font-weight:500}
+.tt span{color:var(--mut)}
+.tt i{font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+
+/* membership */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.tier{background:var(--bg);padding:26px 22px}
+.tier .t{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.tier .p{font-family:var(--display);font-size:1.9rem;margin:12px 0 4px}
+.tier .p small{font-size:.62rem;color:var(--mut);font-family:var(--body);letter-spacing:.04em}
+.tier ul{list-style:none;margin-top:14px;font-size:.88rem;color:var(--mut)}
+.tier li{padding:5px 0;border-top:1px solid var(--line)}
+.calc{margin-top:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--panel);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,48px)}
+.calc h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin-bottom:6px}
+.calc .hint{font-size:12px;color:var(--mut);margin-bottom:22px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;padding:9px 14px;cursor:pointer;transition:.25s}
+.opt:hover{border-color:var(--mut);color:var(--ink)}
+.opt.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+input[type=range]{width:100%;accent-color:var(--acc);background:transparent}
+input[type=number],input[type=text],input[type=email],textarea{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:11px 13px}
+input:focus,textarea:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.readout{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.readout .big{font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);line-height:1}
+.readout .big small{font-size:.9rem;color:var(--mut);font-family:var(--body)}
+.readout .per{margin-top:10px;font-size:12.5px;color:var(--mut)}
+.readout .fine{margin-top:18px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+
+/* coaches */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.person{background:var(--bg);padding:26px 22px}
+.person .role{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.person h3{font-family:var(--display);font-weight:400;font-size:1.15rem;margin-bottom:8px}
+.person p{font-size:.9rem;color:var(--mut)}
+.results{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.results div{background:var(--bg);padding:20px}
+.results b{display:block;font-size:.95rem;margin-bottom:4px}
+.results span{font-size:.86rem;color:var(--mut)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:38px}
+.visit dl{margin-top:6px}
+.visit dt{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-top:22px}
+.visit dd{margin-top:6px;font-size:.98rem}
+.visit dd a{border-bottom:1px solid var(--line)}
+.visit dd a:hover{border-color:var(--acc);color:var(--acc)}
+form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .field{margin-bottom:14px}
+.formnote{margin-top:12px;font-size:11.5px;color:var(--mut)}
+#formok{display:none;margin-top:14px;font-size:13px;color:var(--acc)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 46px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+.foot a:hover{color:var(--ink)}
+.foot .note{max-width:52ch}
+
+@media(max-width:900px){
+ .split,.calc,.visit,.gallery{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr}
+ .tiers,.people,.results{grid-template-columns:1fr}
+ nav{display:none}
+ .tel{display:none}
+ .readout{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:24px}
+ .gallery .shot.tall:nth-child(2){margin-top:0}
+ .tt div{grid-template-columns:96px 1fr}
+ .tt i{grid-column:2}
+ form .row2{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="intro"><div class="in">
+  <div class="mark">Titan Strength</div>
+  <div class="sub">Edinburgh · Strength gym since 2007</div>
+  <div class="rule"><b></b></div>
+  <button id="skip" type="button">Skip intro</button>
+</div></div>
+
+<header><div class="wrap bar">
+  <a class="wordmark" href="#top">Titan Strength<span>Edinburgh</span></a>
+  <nav><a href="#gym">The gym</a><a href="#training">Training</a><a href="#membership">Membership</a><a href="#coaching">Coaching</a><a href="#visit">Visit</a></nav>
+  <div class="head-act"><a class="tel" href="tel:+447583813314">07583 813314</a><a class="btn" href="#visit">Book a visit</a></div>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Edinburgh · strength gym since 2007</p>
+    <h1>A gym for people who <em>lift.</em></h1>
+    <p class="lead">Unit 162 on Newhaven Road: 4,500 square feet, more than 30 barbells and an Eleiko competition rack. Marcus has run it since 2007 for powerlifters, strongmen and anyone who simply wants to be stronger.</p>
+    <div class="facts"><div><b>2007</b><span>Established</span></div><div><b>4,500</b><span>Square feet</span></div><div><b>30+</b><span>Barbells</span></div><div><b>£18</b><span>Day pass</span></div></div>
+    <div class="shot hero-img"><img src="img/titan-1.jpg" alt="The main training floor at Titan Strength on Newhaven Road, Edinburgh" fetchpriority="high"></div>
+    <figcaption>The main floor at Titan Strength, Newhaven Road. Photo from the gym&#x27;s own site.</figcaption>
+  </div></section>
+
+  <section id="gym"><div class="wrap split">
+    <div>
+      <p class="k">01 — The gym</p>
+      <h2>An old-school room, <em>kept properly.</em></h2>
+      <div class="body"><p>Titan was set up as a strength gym before that was a common thing to call yourself. The kit is the reason people travel to it: an Eleiko competition combo rack, power cages, calibrated plates and a long wall of speciality bars.</p><p>The membership is broader than the equipment list suggests. International athletes train here, as do serving and former military, and postpartum mothers working back to full strength. Nobody is asked to fit a type.</p><p>The club's own record is medals at national and international level, and members who have gone on to pass special forces selection.</p></div>
+    </div>
+    <div class="gallery" style="margin-top:0;grid-template-columns:1fr"><figure><div class="shot tall"><img src="img/titan-2.jpg" alt="Platform work at Titan Strength. Photo: titanstrengthgym.co.uk." loading="lazy"></div><figcaption>Platform work at Titan Strength. Photo: titanstrengthgym.co.uk.</figcaption></figure><figure><div class="shot wide"><img src="img/titan-3.jpg" alt="Barbells and plates on the Titan floor. Photo: titanstrengthgym.co.uk." loading="lazy"></div><figcaption>Barbells and plates on the Titan floor. Photo: titanstrengthgym.co.uk.</figcaption></figure></div>
+  </div>
+  <div class="wrap"><div class="gallery"><figure><div class="shot wide"><img src="img/titan-4.jpg" alt="Training session at Titan Strength. Photo: titanstrengthgym.co.uk." loading="lazy"></div><figcaption>Training session at Titan Strength. Photo: titanstrengthgym.co.uk.</figcaption></figure><figure><div class="shot wide"><img src="img/titan-5.jpg" alt="Strongman and lifting kit at Titan Strength. Photo: titanstrengthgym.co.uk." loading="lazy"></div><figcaption>Strongman and lifting kit at Titan Strength. Photo: titanstrengthgym.co.uk.</figcaption></figure></div></div>
+  </section>
+
+  <section id="training"><div class="wrap">
+    <p class="k">02 — Training</p>
+    <h2>Five disciplines, <em>one floor.</em></h2>
+    <div class="body"><p>You do not have to pick a lane, but the kit is here if you do.</p></div>
+    <div class="rows"><div class="row"><div class="n">01</div><div><h3>Powerlifting</h3><p>Eleiko competition combo rack, power cages and a deep selection of speciality bars, with calibrated plates throughout.</p></div></div><div class="row"><div class="n">02</div><div><h3>Strongman</h3><p>Atlas stones, sandbags, yoke, farmers walk handles and steel logs, all available as part of a normal session.</p></div></div><div class="row"><div class="n">03</div><div><h3>Olympic weightlifting</h3><p>Eleiko training platforms with 15kg and 20kg bars and bumper plates.</p></div></div><div class="row"><div class="n">04</div><div><h3>Bodybuilding</h3><p>Cables, belt squat, pendulum squat, leg press and glute raise alongside the free weights.</p></div></div><div class="row"><div class="n">05</div><div><h3>Functional fitness</h3><p>A Rogue rig with ski-ergs, rowers and Echo bikes for conditioning work.</p></div></div></div>
+  </div></section>
+
+  <section id="membership"><div class="wrap">
+    <p class="k">03 — Membership &amp; budget</p>
+    <h2>Pay for the day, <em>or talk to Marcus.</em></h2>
+    <div class="body"><p>Day passes are published at £18. Monthly membership and coaching are agreed directly, so nothing is hidden behind a sign-up page.</p></div>
+    <div class="tiers"><div class="tier"><div class="t">Day pass</div><div class="p">£18 <small>per visit</small></div><ul><li>Full access, 6am to 9pm</li><li>No booking needed</li><li>Strength kit included</li></ul></div><div class="tier"><div class="t">Monthly</div><div class="p">On enquiry </div><ul><li>Ask Marcus about options</li><li>No joining form online</li><li>Suits regular training</li></ul></div><div class="tier"><div class="t">Coaching</div><div class="p">On enquiry </div><ul><li>Platform and event coaching</li><li>1-to-1 sessions</li><li>Quoted after a chat</li></ul></div></div>
+    <div class="calc" data-mode="rate" data-tiers='[{"name": "Day pass", "price": 18, "pt": null}]'>
+      <div>
+        <h3>Work out a day-pass month</h3>
+        <p class="hint">Published day-pass rate of £18. Move the slider to your training week.</p>
+        <div class="field"><label>Plan</label><div class="opts"><button type="button" class="opt on" data-tier="0">Day pass</button></div></div>
+        
+        <div class="field"><label>Sessions per week</label><input type="range" id="cSess" min="1" max="6" step="1" value="3"></div>
+        
+        <div class="field"><label>1-to-1 coaching</label><div class="opts"><button type="button" class="opt on" data-pt="0">No</button><button type="button" class="opt" data-pt="1">Add it</button></div></div>
+      </div>
+      <div class="readout">
+        <div class="big" id="cTotal">—</div>
+        <div class="per" id="cPer"></div>
+        <div class="fine">Estimate only: one rate all day, 6am to 9pm, 4.33 weeks a month. Coaching is quoted separately.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="coaching"><div class="wrap">
+    <p class="k">04 — Coaching</p>
+    <h2>Who you will be <em>training with.</em></h2>
+    <div class="body"><p>Coaching enquiries go straight to Marcus, who has run the gym since 2007.</p></div>
+    <div class="people"><div class="person"><div class="role">Owner and head coach</div><h3>Marcus</h3><p>Runs Titan Strength and answers coaching enquiries at marcus@titanstrengthgym.co.uk.</p></div><div class="person"><div class="role">Platform coaching</div><h3>Powerlifting and weightlifting</h3><p>Rack work, commands and meet preparation on the Eleiko platform and combo rack.</p></div><div class="person"><div class="role">Event coaching</div><h3>Strongman</h3><p>Stones, yoke, farmers and log work using the gym's own competition equipment.</p></div></div>
+    <div class="results"><div><b>Medals</b><span>Members have won at national and international level</span></div><div><b>Selection</b><span>Members have passed special forces selection</span></div><div><b>Open door</b><span>International athletes, military and postpartum mothers all train here</span></div></div>
+  </div></section>
+
+  <section id="visit"><div class="wrap">
+    <p class="k">05 — Visit</p>
+    <h2>Find the door <em>on Newhaven Road.</em></h2>
+    <div class="visit">
+      <div>
+        <dl>
+          <dt>Address</dt><dd>Unit 162 Newhaven Road, Edinburgh EH6 5QB</dd>
+          <dt>Opening hours</dt><dd>Monday to Sunday, 6am – 9pm</dd>
+          <dt>Phone</dt><dd><a href="tel:+447583813314">07583 813314</a></dd>
+          <dt>Email</dt><dd><a href="mailto:marcus@titanstrengthgym.co.uk">marcus@titanstrengthgym.co.uk</a></dd>
+          <dt>Find us</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=55.9708528,-3.1871755" target="_blank" rel="noopener">Open in Google Maps · 55.9708528, -3.1871755</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/titan_strength_edinburgh/" target="_blank" rel="noopener">@titan_strength_edinburgh</a></dd>
+        </dl>
+      </div>
+      <div>
+        <form id="enq" novalidate>
+          <div class="row2">
+            <div class="field"><label>Name</label><input type="text" id="fName" autocomplete="name" required></div>
+            <div class="field"><label>Phone or email</label><input type="text" id="fContact" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label>What are you after?</label><input type="text" id="fGoal" placeholder="Powerlifting, strongman, general strength"></div>
+          <div class="field"><label>Message</label><textarea id="fMsg" rows="4" placeholder="Anything we should know?"></textarea></div>
+          <button class="btn solid" type="submit">Send enquiry</button>
+          <p class="formnote">Goes straight to marcus@titanstrengthgym.co.uk.</p>
+          <p id="formok">Thanks — your mail app will open with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div class="note">Independent concept preview built for Titan Strength by VIRO.WEB. This is not the gym&#x27;s live website.</div>
+  <div><a href="https://www.google.com/maps/search/?api=1&query=55.9708528,-3.1871755" target="_blank" rel="noopener">Map</a> · <a href="mailto:marcus@titanstrengthgym.co.uk">marcus@titanstrengthgym.co.uk</a></div>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var intro=document.getElementById("intro"),skip=document.getElementById("skip");
+  function closeIntro(){intro.classList.add("gone");setTimeout(function(){intro.style.display="none";},850);}
+  var t=setTimeout(closeIntro,2200);
+  skip.addEventListener("click",function(){clearTimeout(t);closeIntro();});
+
+  var box=document.querySelector(".calc");
+  if(box){
+    var tiers=JSON.parse(box.getAttribute("data-tiers"));
+    var mode=box.getAttribute("data-mode");
+    var sess=document.getElementById("cSess");
+    var budget=document.getElementById("cBudget");
+    var total=document.getElementById("cTotal"), per=document.getElementById("cPer");
+    var state={tier:0,peak:1,pt:0};
+    var WEEKS=4.33;
+    function money(n){return "£"+n.toFixed(n%1?2:0);}
+    function draw(){
+      var tier=tiers[state.tier]||tiers[0];
+      var n=parseInt(sess.value,10);
+      var perMonth=n*WEEKS;
+      var out;
+      if(mode==="budget"||tier.price===null){
+        var b=parseFloat(budget&&budget.value||150);
+        out=b;
+        per.textContent=perMonth.toFixed(1)+" sessions a month · about "+money(b/perMonth)+" a session at that budget";
+      }else{
+        out=tier.price*perMonth*state.peak;
+        if(state.pt&&tier.pt){out+=tier.pt*WEEKS;}
+        per.textContent=perMonth.toFixed(1)+" sessions a month · "+money(tier.price*state.peak)+" a session";
+      }
+      total.innerHTML=money(out)+" <small>a month, estimated</small>";
+    }
+    box.querySelectorAll("[data-tier]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.tier=parseInt(b.getAttribute("data-tier"),10);
+        box.querySelectorAll("[data-tier]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    box.querySelectorAll("[data-peak]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.peak=parseFloat(b.getAttribute("data-peak"));
+        box.querySelectorAll("[data-peak]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    box.querySelectorAll("[data-pt]").forEach(function(b){
+      b.addEventListener("click",function(){
+        state.pt=parseInt(b.getAttribute("data-pt"),10);
+        box.querySelectorAll("[data-pt]").forEach(function(x){x.classList.remove("on");});
+        b.classList.add("on");draw();
+      });
+    });
+    sess.addEventListener("input",draw);
+    if(budget)budget.addEventListener("input",draw);
+    draw();
+  }
+
+  var form=document.getElementById("enq");
+  if(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=document.getElementById("fName").value.trim();
+      var contact=document.getElementById("fContact").value.trim();
+      if(!name||!contact){document.getElementById("fName").focus();return;}
+      var goal=document.getElementById("fGoal").value.trim();
+      var msg=document.getElementById("fMsg").value.trim();
+      var subject="Enquiry from Titan Strength website preview";
+      var body="Name: "+name+"\nContact: "+contact+(goal?"\nLooking for: "+goal:"")+(msg?"\n\n"+msg:"");
+      window.location.href="mailto:marcus@titanstrengthgym.co.uk?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      document.getElementById("formok").style.display="block";
+    });
+  }
+})();
+</script>
+</body>
+</html>
